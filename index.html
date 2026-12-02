@@ -3,23 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FunFit – prenditi cura di te</title>
+<title>FunFit</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;600;700&display=swap">
 <style>
+/* Estetica "Il trofeo di famiglia": crema + blu notte, podio verde/arancio/blu, trofeo oro con fascia rossa */
 :root{
-  --bg:#f4f7f5; --card:#fff; --ink:#1d2421; --muted:#5b6661; --line:#dde4e0;
-  --accent:#1f7a55; --accent-ink:#fff;
-  --food:#2e9d5b; --move:#2f6fde; --ther:#8a4fd1; --ok:#1f7a55; --warn:#b4541a;
-  --radius:16px; --fs:16px;
+  --bg:#FAF6EE; --card:#fff; --ink:#1F2937; --muted:#5F6673; --line:#EEE5D5; --cream:#FFF1DE;
+  --accent:#1F2937; --accent-ink:#fff; --brand:#F28C28; --brand-ink:#C2550F;
+  --gold:#F5B800; --gold-hi:#FFCB2F; --gold-dk:#D99A00; --band:#E84A5F;
+  --food:#2E9E5B; --move:#F28C28; --ther:#3B7DD8; --ok:#2E7D4F; --warn:#C2410C;
+  --radius:20px; --fs:16px;
+  --display:"Baloo 2","Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif;
+  --body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
-body.pal-protan, body.pal-deutan{ --food:#E69F00; --move:#0072B2; --ther:#CC79A7; --ok:#0072B2; --warn:#D55E00; --accent:#0072B2; }
-body.pal-tritan{ --food:#D55E00; --move:#3d3d3d; --ther:#CC79A7; --ok:#3d3d3d; --warn:#D55E00; --accent:#b0005a; }
+body.pal-protan, body.pal-deutan{ --food:#0072B2; --move:#E69F00; --ther:#CC79A7; --ok:#0072B2; --warn:#D55E00; }
+body.pal-tritan{ --food:#D55E00; --move:#1F2937; --ther:#CC79A7; --ok:#1F2937; --warn:#D55E00; }
 body.big{ --fs:19px; }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{font:400 var(--fs)/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+body{font:400 var(--fs)/1.5 var(--body);background:var(--bg);color:var(--ink)}
+h1,h2,.display{font-family:var(--display);font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.eyebrow{font-size:.72em;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0}
+.wm{font-family:var(--display);font-weight:800;letter-spacing:.02em;color:var(--ink)}
+.wm b{color:var(--brand-ink);font-weight:800}
+/* --- mascotte --- */
+.mascot{display:block;overflow:visible}
+.mascot .m-body{animation:mbob 2.4s ease-in-out infinite}
+.mascot .m-eyes{transform-box:fill-box;transform-origin:center;animation:mblink 4.2s infinite}
+.mascot .m-tail{transform-box:fill-box;transform-origin:0 0;animation:mtail 1.1s ease-in-out infinite alternate}
+.mascot.m-move .m-arms{animation:mlift .8s ease-in-out infinite alternate}
+.mascot.m-prize .m-body{animation:mjump .55s ease-in-out infinite alternate}
+.mascot.m-prize .m-arms{animation:mlift .55s ease-in-out infinite alternate}
+.mascot .m-prop{transform-box:fill-box;transform-origin:50% 100%;animation:mwig 1.3s ease-in-out infinite alternate}
+.mascot .m-conf rect{transform-box:fill-box;animation:mconf 1.5s ease-in infinite}
+.mascot.still *{animation:none!important}
+@keyframes mbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes mjump{from{transform:translateY(2px)}to{transform:translateY(-10px)}}
+@keyframes mblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes mtail{from{transform:rotate(-10deg)}to{transform:rotate(12deg)}}
+@keyframes mlift{from{transform:translateY(7px)}to{transform:translateY(-5px)}}
+@keyframes mwig{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+@keyframes mconf{0%{transform:translateY(-6px) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(26px) rotate(160deg);opacity:0}}
+.hero{background:var(--ink);color:#fff;border-radius:24px;padding:22px 18px;display:flex;align-items:center;gap:14px;margin-top:6px}
+.hero .mascot{width:132px;flex:none}
+.hero .wm{color:#fff;font-size:2.4em;line-height:1}
+.hero .wm b{color:#F5A15A}
+.hero p{color:#D5DAE1;margin:.4em 0 0;font-size:1.05em}
+.scrhead{display:flex;align-items:center;gap:12px;margin:4px 0 8px}
+.scrhead .mascot{width:76px;flex:none}
+.scrhead h1{margin:0}
+.bubble{background:var(--cream);border-radius:12px;padding:8px 12px;margin:6px 0 0;font-size:.92em;color:var(--ink)}
+.mpop{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px 14px;box-shadow:0 14px 34px rgba(31,41,55,.22);animation:mpop .5s cubic-bezier(.3,1.6,.5,1)}
+.mpop .mascot{width:84px;flex:none}
+.mpop .t{font-family:var(--display);font-weight:800;font-size:1.45em;line-height:1.05;margin:0}
+.mpop .pts{font-family:var(--display);font-weight:800;color:var(--brand-ink)}
+@keyframes mpop{from{opacity:0;transform:translateY(24px) scale(.7)}to{opacity:1;transform:none}}
+.dlg-m{width:150px;margin:0 auto 4px}
 .wrap{max-width:460px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:90px}
 header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line)}
-header.top .logo{font-weight:800;font-size:1.25em;flex:1;color:var(--accent);background:none;border:0;text-align:left;padding:0;cursor:pointer}
+header.top .logo{display:flex;align-items:center;gap:8px;font-size:1.45em;flex:1;background:none;border:0;text-align:left;padding:0;cursor:pointer}
+header.top .logo .mascot{width:34px}
 .iconbtn{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:1.2em;cursor:pointer;color:var(--ink)}
 nav.menu{position:absolute;right:12px;top:62px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);min-width:240px;z-index:30;padding:6px}
 nav.menu button{display:flex;gap:10px;width:100%;text-align:left;padding:12px;border:0;background:none;font:inherit;border-radius:10px;cursor:pointer;color:var(--ink)}
@@ -32,7 +77,7 @@ p{margin:.4em 0}
 .muted{color:var(--muted)}
 .small{font-size:.88em}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:12px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:600 1em system-ui,sans-serif;cursor:pointer;width:100%;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:14px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:700 1.05em var(--display);cursor:pointer;width:100%;margin-top:10px}
 .btn.ghost{background:transparent;color:var(--accent)}
 .btn.sm{min-height:40px;width:auto;padding:6px 14px;margin:4px 4px 0 0;font-size:.92em}
 .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -45,8 +90,9 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 .row{display:flex;gap:8px}
 .row>*{flex:1}
 .area{display:flex;gap:14px;align-items:center;border-left:8px solid var(--c);cursor:pointer;width:100%;text-align:left;font:inherit;color:var(--ink)}
-.area .ico{font-size:2em;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,#fff);flex:none}
-.area .t{font-weight:700;font-size:1.1em}
+.area .ico{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:var(--cream);flex:none;padding:4px}
+.area .ico .mascot{width:56px}
+.area .t{font-family:var(--display);font-weight:800;font-size:1.2em}
 .c-food{--c:var(--food)} .c-move{--c:var(--move)} .c-ther{--c:var(--ther)}
 .bar{height:14px;background:#e6ebe8;border-radius:99px;overflow:hidden;margin:6px 0;border:1px solid var(--line)}
 .bar>span{display:block;height:100%;background:var(--c,var(--accent));border-radius:99px;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.25) 0 6px,transparent 6px 12px)}
@@ -61,17 +107,16 @@ ul.list li:last-child{border-bottom:0}
 .seg button{flex:1;padding:10px;border:0;background:var(--card);font:600 .95em system-ui;cursor:pointer;color:var(--accent)}
 .seg button[aria-pressed=true]{background:var(--accent);color:#fff}
 .big-num{font-size:2.2em;font-weight:800;line-height:1}
-.rank li.me{font-weight:800;background:color-mix(in srgb,var(--accent) 10%,#fff);border-radius:8px;padding-left:8px;padding-right:8px}
+.rank li.me{font-weight:800;background:var(--cream);border-radius:8px;padding-left:8px;padding-right:8px}
 #toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;width:min(440px,92vw);z-index:60;display:flex;flex-direction:column;gap:8px;pointer-events:none}
-.toast{background:#1d2421;color:#fff;padding:12px 16px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:tin .3s ease}
+.toast{background:var(--ink);color:#fff;padding:12px 16px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:tin .3s ease}
 .toast.pts{background:var(--accent);font-size:1.15em;font-weight:700;text-align:center}
 @keyframes tin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .fab{position:fixed;right:max(16px,calc(50% - 214px));bottom:86px;width:62px;height:62px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:1.6em;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;z-index:25}
 dialog{border:0;border-radius:18px;padding:20px;width:min(420px,92vw);box-shadow:0 20px 50px rgba(0,0,0,.3)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
 .welcome{min-height:80vh;display:grid;place-items:center;text-align:center}
-.welcome .heart{font-size:5em;animation:pulse 1.2s ease-in-out infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.welcome .mascot{width:190px;margin:0 auto}
 .welcome h1{animation:tin .8s ease both .3s}
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
 .confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 2.6s linear forwards}
@@ -142,7 +187,52 @@ const CARDS={
   ['Farmaci scaduti','Non buttarli nei rifiuti: usa gli appositi contenitori presenti nelle farmacie.'],
  ]
 };
-const AREA={food:{ico:'🥗',name:'Alimentazione',scr:'food'},move:{ico:'🏃',name:'Movimento',scr:'move'},ther:{ico:'💊',name:'Terapie',scr:'ther'}};
+const AREA={food:{ico:'🥗',name:'Alimentazione',scr:'food',cheer:'Mangia sano!'},move:{ico:'🏃',name:'Movimento',scr:'move',cheer:'Forza!'},ther:{ico:'💊',name:'Terapie',scr:'ther',cheer:'Ricordati!'}};
+
+/* ===================== MASCOTTE: il trofeo di famiglia =====================
+   varianti: hero (maniglie), food (mela), move (manubri), ther (pastiglia, bocca a "o"),
+   prize (braccia su, coriandoli), oops (bocca a "o", nessun oggetto) */
+function mascot(v='hero',cls=''){
+  const G='var(--gold)',GH='var(--gold-hi)',GD='var(--gold-dk)',R='var(--band)',N='#1F2937';
+  const up=v==='move'||v==='prize';
+  const arm=(d)=>`<path d="${d}" stroke="${G}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+  const arms=up
+    ?`<g class="m-arms">${arm('M56 72 C38 64 33 42 36 22')}${arm('M144 72 C162 64 167 42 164 22')}<circle cx="36" cy="18" r="7.5" fill="${G}"/><circle cx="164" cy="18" r="7.5" fill="${G}"/>
+      ${v==='move'?[36,164].map(x=>`<rect x="${x-17}" y="16" width="34" height="4" rx="2" fill="#9CA3AF"/><rect x="${x-20}" y="9" width="7" height="18" rx="2.5" fill="${R}"/><rect x="${x+13}" y="9" width="7" height="18" rx="2.5" fill="${R}"/>`).join(''):''}</g>`
+    :`${arm('M54 60 C28 60 28 96 58 102')}${arm('M146 60 C172 60 172 96 142 102')}`;
+  const mouth=v==='prize'?`<path d="M85 90 Q100 114 115 90 Z" fill="${N}"/><path d="M92 101 Q100 96 108 101 Q100 108 92 101Z" fill="#F07A8A"/>`
+    :(v==='ther'||v==='oops')?`<ellipse cx="100" cy="97" rx="4.8" ry="5.8" fill="${N}"/>`
+    :`<path d="M88 92 Q100 104 112 92" stroke="${N}" stroke-width="4.2" fill="none" stroke-linecap="round"/>`;
+  const prop=v==='food'?`<g class="m-prop"><circle cx="160" cy="23" r="9.5" fill="${R}"/><path d="M160 14 q1-7 9-7 q-1 7-9 7" fill="#2E9E5B"/></g>`
+    :v==='ther'?`<g class="m-prop"><g transform="rotate(-38 163 20)"><rect x="149" y="14" width="28" height="12" rx="6" fill="#fff" stroke="#3B7DD8" stroke-width="2"/><path d="M163 14 h8 a6 6 0 0 1 0 12 h-8z" fill="#3B7DD8"/></g></g>`:'';
+  const conf=v==='prize'?`<g class="m-conf">${[[18,40,'#E84A5F',0],[182,38,'#3B7DD8',.3],[10,80,'#2E9E5B',.6],[190,76,'#F28C28',.2],[30,4,'#F28C28',.9],[172,2,'#E84A5F',.5],[100,0,'#3B7DD8',1.1]].map(([x,y,c,d])=>`<rect x="${x}" y="${y}" width="7" height="3" rx="1.5" fill="${c}" style="animation-delay:${d}s"/>`).join('')}</g>`:'';
+  return `<svg class="mascot m-${v} ${cls}" viewBox="0 -4 200 218" aria-hidden="true" focusable="false">
+  ${conf}
+  <g class="m-pod" font-family="Baloo 2,Arial Rounded MT Bold,sans-serif" font-weight="800" fill="#fff" text-anchor="middle">
+   <rect x="22" y="172" width="54" height="38" rx="6" style="fill:var(--food)"/><text x="49" y="199" font-size="20">2</text>
+   <rect x="124" y="180" width="54" height="30" rx="6" style="fill:var(--ther)"/><text x="151" y="203" font-size="18">3</text>
+   <rect x="73" y="152" width="54" height="58" rx="6" style="fill:var(--move)"/><text x="100" y="190" font-size="24">1</text></g>
+  <g class="m-body">
+   <rect x="93" y="120" width="14" height="26" fill="${GD}"/><rect x="78" y="139" width="44" height="14" rx="6" fill="${GD}"/>
+   ${arms}
+   <path d="M50 42 H150 V78 C150 108 128 126 100 126 C72 126 50 108 50 78 Z" fill="${G}"/>
+   <path d="M63 60 C61 84 67 100 80 112" stroke="#FFE28A" stroke-width="7" fill="none" stroke-linecap="round" opacity=".9"/>
+   <rect x="44" y="30" width="112" height="16" rx="8" fill="${GH}"/>
+   <rect x="50" y="46" width="100" height="12" fill="${R}"/>
+   <polyline points="56,52 82,52 87,46.5 93,57.5 98,50 102,52 144,52" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/>
+   <g class="m-tail"><path d="M149 50 C161 47 169 54 171 64" stroke="${R}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M149 55 C158 58 163 64 161 73" stroke="${R}" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+   <path d="M100 39 l-7-7 a4 4 0 0 1 7-5 a4 4 0 0 1 7 5 z" fill="${R}"/>
+   <g class="m-eyes"><ellipse cx="86" cy="76" rx="5.5" ry="7" fill="${N}"/><ellipse cx="114" cy="76" rx="5.5" ry="7" fill="${N}"/><circle cx="88" cy="73" r="2" fill="#fff"/><circle cx="116" cy="73" r="2" fill="#fff"/></g>
+   <ellipse cx="73" cy="90" rx="8" ry="4.5" fill="#F59E8B" opacity=".85"/><ellipse cx="127" cy="90" rx="8" ry="4.5" fill="#F59E8B" opacity=".85"/>
+   ${mouth}${prop}
+  </g></svg>`;
+}
+const wordmark=()=>`<span class="wm">FUN<b>FIT</b></span>`;
+function mascotPop(v,title,label,msg,pts){
+  const el=document.createElement('div');el.className='mpop';el.setAttribute('role','status');
+  el.innerHTML=`${mascot(v)}<div style="min-width:0"><p class="t">${esc(title)}</p><p class="eyebrow">${esc(label)}</p>${pts?`<p class="pts" style="margin:2px 0 0">+${pts} punti</p>`:''}<p class="bubble">${esc(msg)}</p></div>`;
+  $('#toasts').appendChild(el);setTimeout(()=>el.remove(),3600);
+}
 
 /* ===================== STATO ===================== */
 function fresh(){return{scr:'intro',onboarded:false,consent:{},user:null,goals:{move:null,ther:[]},mode:null,groups:[],pending:[],
@@ -190,9 +280,10 @@ function sayForce(txt){if(!('speechSynthesis' in window)){toast('Sintesi vocale 
 
 /* ===================== NOTIFICHE ===================== */
 function toast(msg,cls=''){const t=document.createElement('div');t.className='toast '+cls;t.textContent=msg;$('#toasts').appendChild(t);setTimeout(()=>t.remove(),cls?3200:4500)}
-function pointsFeedback(delta,msg){
-  if(delta>0){toast(`+${delta} punti! ${msg||''}`,'pts');say(`Hai guadagnato ${delta} punti. ${msg||''}`)}
-  else{toast(msg||'Nessun punto assegnato');say(msg||'Nessun punto assegnato')}
+function pointsFeedback(delta,msg,area){
+  const A=AREA[area];
+  if(delta>0){mascotPop(area,area==='ther'?'Fatto!':A.cheer,A.name,msg||'Continua così!',delta);say(`Hai guadagnato ${delta} punti. ${msg||''}`)}
+  else{mascotPop('oops','Ops!',A.name,msg||'Nessun punto assegnato');say(msg||'Nessun punto assegnato')}
   // notifica ai membri dei gruppi (max 1 al giorno)
   if(delta>0&&S.groups.length&&S.myNotified!==today()){S.myNotified=today();save();
     setTimeout(()=>toast(`📣 I tuoi gruppi hanno ricevuto: "${S.user.nick} si è preso/a cura di sé"`),900)}
@@ -249,7 +340,8 @@ function groupManager(){
 
 /* ===================== SCHERMATE ===================== */
 const steps=n=>`<div class="steps" aria-label="Passo ${n} di 5">${[1,2,3,4,5].map(i=>`<span class="${i<=n?'on':''}"></span>`).join('')}</div>`;
-const area=(k,extra)=>`<button class="card area c-${k}" data-act="go" data-v="${AREA[k].scr}"><span class="ico" aria-hidden="true">${AREA[k].ico}</span><span style="flex:1"><span class="t">${AREA[k].name}</span><br>${extra}</span></button>`;
+const scrhead=(k,sub)=>`<div class="scrhead">${mascot(k)}<div><p class="eyebrow">${AREA[k].cheer}</p><h1>${AREA[k].name}</h1>${sub?`<p class="small muted" style="margin:0">${sub}</p>`:''}</div></div>`;
+const area=(k,extra)=>`<button class="card area c-${k}" data-act="go" data-v="${AREA[k].scr}"><span class="ico" aria-hidden="true">${mascot(k,'still')}</span><span style="flex:1"><span class="t">${AREA[k].name}</span><br>${extra}</span></button>`;
 const bar=(v,max,k,label)=>`<div class="bar c-${k}" role="progressbar" aria-label="${label}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${Math.min(v,max)}"><span style="width:${max?Math.min(100,v/max*100):0}%"></span></div>`;
 function therapyForm(){return `<form class="card" data-form="ther"><h2 style="margin-top:0">Aggiungi una terapia</h2>
   <label for="tn">Nome</label><input id="tn" name="name" type="text" required placeholder="es. Vitamina D, Fisioterapia ginocchio">
@@ -264,12 +356,12 @@ function therapyForm(){return `<form class="card" data-form="ther"><h2 style="ma
 function therList(edit){return S.goals.ther.length?`<ul class="list">${S.goals.ther.map(t=>`<li><span><b>${esc(t.name)}</b><br><span class="small muted">${esc(t.cat)} · ${esc(t.kind)} · ${t.doses} ${t.per==='day'?'al giorno':'a settimana'} · fino al ${t.end.split('-').reverse().join('/')}</span></span>${edit?`<button class="btn sm ghost" data-act="delther" data-id="${t.id}" aria-label="Rimuovi ${esc(t.name)}">Rimuovi</button>`:''}</li>`).join('')}</ul>`:'<p class="muted">Nessuna terapia inserita.</p>'}
 
 const SCR={
-intro:()=>`<div style="text-align:center;padding-top:10px"><div style="font-size:3.4em" aria-hidden="true">💚</div><h1>FunFit</h1>
- <p class="muted">L'app che ti aiuta a prenderti cura di te, un obiettivo alla volta. Guadagna punti, sfida i tuoi amici e sblocca approfondimenti.</p></div>
+intro:()=>`<div class="hero">${mascot('hero')}<div><h1 class="sr">FunFit</h1><div aria-hidden="true">${wordmark()}</div><p>La salute si gioca in famiglia</p></div></div>
+ <p class="muted" style="margin-top:14px">L'app che ti aiuta a prenderti cura di te, un obiettivo alla volta. Guadagna punti, sfida i tuoi amici e sblocca approfondimenti.</p>
  <h2>Le 3 aree</h2>
- <div class="card area c-food" style="cursor:default"><span class="ico" aria-hidden="true">🥗</span><span><span class="t">Alimentazione</span><br><span class="small">Inserisci la spesa o i pasti: guadagni punti per gli alimenti salutari secondo l'OMS per la tua fascia d'età.</span></span></div>
- <div class="card area c-move" style="cursor:default"><span class="ico" aria-hidden="true">🏃</span><span><span class="t">Movimento</span><br><span class="small">Registra allenamenti o una semplice passeggiata, con la sua durata.</span></span></div>
- <div class="card area c-ther" style="cursor:default"><span class="ico" aria-hidden="true">💊</span><span><span class="t">Terapie</span><br><span class="small">Tieni traccia delle terapie abituali (farmaci, terapie fisiche) e di quelle riabilitative prescritte dal medico.</span></span></div>
+ <div class="card area c-food" style="cursor:default"><span class="ico" aria-hidden="true">${mascot('food')}</span><span><span class="t">Alimentazione</span><br><span class="small">Inserisci la spesa o i pasti: guadagni punti per gli alimenti salutari secondo l'OMS per la tua fascia d'età.</span></span></div>
+ <div class="card area c-move" style="cursor:default"><span class="ico" aria-hidden="true">${mascot('move')}</span><span><span class="t">Movimento</span><br><span class="small">Registra allenamenti o una semplice passeggiata, con la sua durata.</span></span></div>
+ <div class="card area c-ther" style="cursor:default"><span class="ico" aria-hidden="true">${mascot('ther')}</span><span><span class="t">Terapie</span><br><span class="small">Tieni traccia delle terapie abituali (farmaci, terapie fisiche) e di quelle riabilitative prescritte dal medico.</span></span></div>
  <button class="btn" data-act="go" data-v="terms">Inizia</button>
  <button class="btn ghost" data-act="demo-profile">⚡ Carica profilo demo (salta la registrazione)</button>`,
 
@@ -314,7 +406,7 @@ mode:()=>`${steps(4)}<h1>Come vuoi giocare?</h1>
  <p class="small muted">Potrai cambiare modalità dalle Impostazioni.</p>
  <button class="btn" data-act="mode-next" ${S.mode?'':'disabled'}>Completa la registrazione</button>`,
 
-welcome:()=>`<div class="welcome"><div><div class="heart" aria-hidden="true">💚</div><h1>Benvenuto in Fun Fit.<br>Ora puoi cominciare a prenderti cura di te!</h1>
+welcome:()=>`<div class="welcome"><div>${mascot('prize')}<p class="eyebrow" style="margin-top:8px">Evviva!</p><h1>Benvenuto in Fun Fit.<br>Ora puoi cominciare a prenderti cura di te!</h1>
  <p class="muted">Il tuo ID è <b>${esc(S.user.id)}</b>: condividilo per farti invitare nei gruppi.</p><button class="btn" data-act="finish">Vai alla home</button></div></div>`,
 
 home:()=>{const ft=foodToday(),fp=ft.filter(f=>f.pts>0).length,t=S.goals.move,mm=moveMinWeek(),{n,d}=therTot();
@@ -327,7 +419,7 @@ home:()=>{const ft=foodToday(),fp=ft.filter(f=>f.pts>0).length,t=S.goals.move,mm
  ${S.groups.length?`<h2>Attività dei tuoi gruppi</h2><div class="card">${S.feed.length?`<ul class="list feed">${S.feed.slice(0,5).map(f=>`<li><span>💚 ${esc(f.msg)}<br><span class="small muted">${esc(f.g)}</span></span><span class="small muted">${f.t}</span></li>`).join('')}</ul>`:'<p class="muted">Ancora nessuna attività oggi.</p>'}</div>`:''}`},
 
 food:()=>{const ft=foodToday(),fp=ft.filter(f=>f.pts>0).length;
- return `<h1>🥗 Alimentazione</h1>
+ return `${scrhead('food','Spesa e pasti salutari valgono punti')}
  <div class="seg" role="group" aria-label="Cosa vuoi inserire"><button data-act="fsrc" data-v="meal" aria-pressed="${ui.foodSrc==='meal'}">🍽️ Pasto consumato</button><button data-act="fsrc" data-v="shop" aria-pressed="${ui.foodSrc==='shop'}">🛒 Lista della spesa</button></div>
  <form class="card" data-form="food"><label for="fi">${ui.foodSrc==='meal'?'Cosa hai mangiato?':'Cosa hai comprato? (separa con la virgola)'}</label>
  <input id="fi" name="f" type="text" required list="foods" autocomplete="off" placeholder="${ui.foodSrc==='meal'?'es. Lenticchie':'es. mela, pane integrale, yogurt bianco'}">
@@ -340,7 +432,7 @@ food:()=>{const ft=foodToday(),fp=ft.filter(f=>f.pts>0).length;
  <p class="small muted">Punti solo per gli alimenti salutari secondo le raccomandazioni OMS per la tua fascia d'età (${BANDS[band()]}). Lo stesso alimento conta una volta al giorno.</p>`},
 
 move:()=>{const t=S.goals.move,mm=moveMinWeek(),wk=S.log.move.filter(m=>inWeek(m.date));
- return `<h1>🏃 Movimento</h1>
+ return `${scrhead('move','Ogni passo porta punti alla squadra')}
  <div class="card"><p><b>${mm}</b> / ${t} minuti questa settimana · <b>${movePts()}</b>/200 punti</p>${bar(mm,t,'move','Minuti di movimento')}
  ${mm>=t?'<p class="ok"><b>✓ Obiettivo settimanale raggiunto!</b></p>':`<p class="small muted">Mancano ${t-mm} minuti all'obiettivo.</p>`}</div>
  <form class="card" data-form="move"><label for="mty">Attività</label><select id="mty" name="type">${MOVE_TYPES.map(m=>`<option>${m}</option>`).join('')}</select>
@@ -350,7 +442,7 @@ move:()=>{const t=S.goals.move,mm=moveMinWeek(),wk=S.log.move.filter(m=>inWeek(m
  <h2>Sessioni della settimana</h2><div class="card">${wk.length?`<ul class="list">${wk.slice().reverse().map(m=>`<li><span>${esc(m.type)}<br><span class="small muted">${m.date.split('-').reverse().join('/')}</span></span><b>${m.min} min</b></li>`).join('')}</ul>`:'<p class="muted">Nessuna sessione ancora.</p>'}</div>`},
 
 ther:()=>{const {n,d}=therTot();
- return `<h1>💊 Terapie</h1>
+ return `${scrhead('ther','Un tocco e hai fatto')}
  <div class="card"><p><b>${d}</b> / ${n} dosi o sedute questa settimana · <b>${therPts()}</b>/200 punti</p>${bar(d,n,'ther','Terapie completate')}
  <p class="small muted">Ogni dose o seduta completata vale ${n?Math.round(200/n*10)/10:0} punti.</p></div>
  ${S.goals.ther.map(t=>{const tot=therTasks(t),done=therDone(t),td=S.log.ther.filter(x=>x.tid===t.id&&x.date===today()).length;
@@ -377,7 +469,7 @@ info:()=>`<h1>ℹ️ Come funziona</h1>
  <p class="small muted">In questo prototipo tutti i dati restano solo su questo dispositivo.</p></div>`,
 
 arch:()=>{const has=S.archive;return `<h1>📚 Archivio</h1><p class="muted">Gli approfondimenti che hai vinto.</p>
- ${has.length?has.map(([k,i])=>`<div class="card archcard c-${k}"><p class="small muted">${AREA[k].ico} ${AREA[k].name}</p><h2 style="margin:.2em 0">${esc(CARDS[k][i][0])}</h2><p>${esc(CARDS[k][i][1])}</p><button class="btn sm ghost" data-act="read" data-v="${esc(CARDS[k][i][0]+'. '+CARDS[k][i][1])}">🔊 Ascolta</button></div>`).join(''):'<div class="card"><p class="muted">Ancora nessun approfondimento. Vinci la classifica settimanale per sbloccarne uno!</p></div>'}
+ ${has.length?has.map(([k,i])=>`<div class="card archcard c-${k}"><div style="display:flex;gap:10px;align-items:center"><div style="width:48px;flex:none">${mascot(k,'still')}</div><p class="eyebrow">${AREA[k].name}</p></div><h2 style="margin:.2em 0">${esc(CARDS[k][i][0])}</h2><p>${esc(CARDS[k][i][1])}</p><button class="btn sm ghost" data-act="read" data-v="${esc(CARDS[k][i][0]+'. '+CARDS[k][i][1])}">🔊 Ascolta</button></div>`).join(''):'<div class="card"><p class="muted">Ancora nessun approfondimento. Vinci la classifica settimanale per sbloccarne uno!</p></div>'}
  <p class="small muted">Sbloccati: ${has.length}/${Object.values(CARDS).flat().length}</p>`},
 
 set:()=>`<h1>⚙️ Impostazioni</h1>
@@ -399,7 +491,7 @@ set:()=>`<h1>⚙️ Impostazioni</h1>
 const MAIN=['home','food','move','ther','rank','info','arch','set'];
 function header(){
   if(!S.onboarded||!MAIN.includes(S.scr))return'';
-  return `<header class="top"><button class="logo" data-act="go" data-v="home" aria-label="FunFit, torna alla home">💚 FunFit</button>
+  return `<header class="top"><button class="logo" data-act="go" data-v="home" aria-label="FunFit, torna alla home">${mascot('hero','still')}${wordmark()}</button>
   <button class="iconbtn" data-act="speak" aria-label="Leggi la pagina ad alta voce" title="Leggi la pagina">🔊</button>
   <button class="iconbtn" data-act="menu" aria-haspopup="true" aria-expanded="${ui.menu}" aria-controls="mnu" aria-label="Menu">☰</button></header>
   ${ui.menu?`<nav class="menu" id="mnu" aria-label="Menu principale">
@@ -437,15 +529,17 @@ function addFood(raw,src){
   });
   save();render();
   const d=weekPts()-before;
-  if(d>0)pointsFeedback(d,out.length===1?`${out[0].nm} è un'ottima scelta!`:'');
-  else pointsFeedback(0,out.length===1?`${out[0].nm}: 0 punti. ${out[0].note}.`:'Nessun alimento a punti questa volta.');
+  const good=out.filter(o=>o.pts).map(o=>o.nm);
+  if(d>0)pointsFeedback(d,out.length===1?`${out[0].nm}: ottima scelta!`:`${src==='shop'?'Lista della spesa salvata':'Pasto salvato'}: ${good.join(', ')} valgono punti!`,'food');
+  else pointsFeedback(0,out.length===1?`${out[0].nm}: 0 punti. ${out[0].note}.`:'Nessun alimento a punti questa volta.','food');
 }
 function addMove(type,min){const b=weekPts();S.log.move.push({date:today(),type,min:+min});save();render();const d=weekPts()-b;
-  pointsFeedback(d,d>0?`${min} minuti di ${type.toLowerCase()}, grande!`:`${min} minuti registrati. Obiettivo settimanale già raggiunto!`)}
+  if(d===0&&moveMinWeek()>=S.goals.move){mascotPop('move','Forza!','Movimento',`${min} minuti registrati. Obiettivo settimanale già raggiunto, la squadra ti ringrazia!`);say('Obiettivo già raggiunto');return}
+  pointsFeedback(d,moveMinWeek()>=S.goals.move?`Obiettivo settimanale raggiunto! La squadra ti ringrazia!`:`${min} minuti di ${type.toLowerCase()}, grande!`,'move')}
 function addDose(id){const t=S.goals.ther.find(x=>x.id===id);if(!t)return false;
   const td=S.log.ther.filter(x=>x.tid===id&&x.date===today()).length;
   if(therDone(t)>=therTasks(t)||(t.per==='day'&&td>=t.doses)){toast(`${t.name}: già completato`);return true}
-  const b=weekPts();S.log.ther.push({date:today(),tid:id});save();render();pointsFeedback(weekPts()-b,`${t.name} registrato.`);return true}
+  const b=weekPts();S.log.ther.push({date:today(),tid:id});save();render();pointsFeedback(weekPts()-b,`${t.name}: un tocco e hai fatto.`,'ther');return true}
 
 function endWeek(){
   const res=[];let win=false;
@@ -458,7 +552,8 @@ function endWeek(){
     else res.push(`Movimento ${Math.round(movePts()/2)}% · Terapie ${Math.round(therPts()/2)}%. Serve il 100% in entrambe per il premio. Ci riproverai la prossima settimana!`);
   }
   const dlg=$('#dlg');
-  dlg.innerHTML=`<h2 id="dlgTitle" style="margin-top:0">Settimana ${S.weekNo} conclusa</h2>${res.map(r=>`<p>${r}</p>`).join('')}
+  dlg.innerHTML=`<div class="dlg-m">${mascot(win?'prize':'oops')}</div><p class="eyebrow" style="text-align:center">${win?'Premio settimanale':'Settimana '+S.weekNo+' conclusa'}</p>
+   <h2 id="dlgTitle" style="margin-top:0;text-align:center">${win?'Evviva!':'Ci sei quasi!'}</h2>${res.map(r=>`<p class="bubble">${r}</p>`).join('')}
    ${win?`<p><b>Scegli l'area del tuo approfondimento:</b></p>${Object.keys(AREA).map(k=>`<button class="btn" data-act="prize" data-v="${k}">${AREA[k].ico} ${AREA[k].name}</button>`).join('')}`:`<button class="btn" data-act="closeweek">Inizia una nuova settimana</button>`}`;
   dlg.showModal();if(win)confetti();say(win?'Complimenti, hai vinto! Scegli l\'area del tuo approfondimento.':'Settimana conclusa.');
 }
@@ -466,7 +561,7 @@ function newWeek(){ // azzera la settimana: sposta i log indietro di 7 giorni co
   ['food','move','ther'].forEach(k=>S.log[k].forEach(x=>x.date=addDays(x.date,-7)));
   S.groups.forEach(g=>g.members.forEach(m=>{m.pts=m.bot?rnd(0,90):0}));S.weekNo++;S.feed=[];S.notified={};S.myNotified=null;save();$('#dlg').close();render();
 }
-function confetti(){const c=document.createElement('div');c.className='confetti';const cols=['#2e9d5b','#2f6fde','#8a4fd1','#f2b705','#E69F00'];
+function confetti(){const c=document.createElement('div');c.className='confetti';const cols=['#2E9E5B','#3B7DD8','#F28C28','#F5B800','#E84A5F'];
   for(let i=0;i<60;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=pick(cols);e.style.animationDelay=Math.random()*.8+'s';c.appendChild(e)}
   document.body.appendChild(c);setTimeout(()=>c.remove(),3800)}
 
@@ -548,7 +643,7 @@ const ACT={
  prize:e=>{const k=e.dataset.v,have=S.archive.filter(a=>a[0]===k).map(a=>a[1]);const free=CARDS[k].map((_,i)=>i).filter(i=>!have.includes(i));
    const dlg=$('#dlg');if(!free.length){dlg.innerHTML=`<h2 id="dlgTitle">Hai già tutti gli approfondimenti di quest'area!</h2><button class="btn" data-act="closeweek">Continua</button>`;return}
    const i=free[0];S.archive.push([k,i]);save();
-   dlg.innerHTML=`<p class="small muted">${AREA[k].ico} Nuovo approfondimento sbloccato</p><h2 id="dlgTitle" style="margin-top:0">${esc(CARDS[k][i][0])}</h2><p>${esc(CARDS[k][i][1])}</p><p class="small muted">Lo trovi sempre nell'Archivio.</p><button class="btn" data-act="closeweek">Inizia una nuova settimana</button>`;say(CARDS[k][i][0]+'. '+CARDS[k][i][1])},
+   dlg.innerHTML=`<div class="dlg-m">${mascot(k)}</div><p class="eyebrow">${AREA[k].name} · nuovo approfondimento sbloccato</p><h2 id="dlgTitle" style="margin-top:0">${esc(CARDS[k][i][0])}</h2><p>${esc(CARDS[k][i][1])}</p><p class="small muted">Lo trovi sempre nell'Archivio.</p><button class="btn" data-act="closeweek">Inizia una nuova settimana</button>`;say(CARDS[k][i][0]+'. '+CARDS[k][i][1])},
  closeweek:()=>newWeek(),
  closedlg:()=>$('#dlg').close(),
  voice:()=>openVoice(),
@@ -587,6 +682,9 @@ const FORM={
 };
 document.addEventListener('submit',e=>{const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();FORM[f.dataset.form]?.(f)});
 
+try{document.querySelector('link[rel=icon]').href='data:image/svg+xml,'+encodeURIComponent(mascot('hero','still')
+  .replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace(/var\(--food\)/g,'#2E9E5B').replace(/var\(--move\)/g,'#F28C28').replace(/var\(--ther\)/g,'#3B7DD8')
+  .replace(/var\(--gold\)/g,'#F5B800').replace(/var\(--gold-hi\)/g,'#FFCB2F').replace(/var\(--gold-dk\)/g,'#D99A00').replace(/var\(--band\)/g,'#E84A5F'))}catch(e){}
 if(S.user&&S.groups)S.groups.forEach(g=>{const me=g.members.find(m=>m.me);if(me)me.nick=S.user.nick});
 render();
 </script>
