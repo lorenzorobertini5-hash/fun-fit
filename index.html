@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FunFit – prenditi cura di te</title>
+<style>
+:root{
+  --bg:#f4f7f5; --card:#fff; --ink:#1d2421; --muted:#5b6661; --line:#dde4e0;
+  --accent:#1f7a55; --accent-ink:#fff;
+  --food:#2e9d5b; --move:#2f6fde; --ther:#8a4fd1; --ok:#1f7a55; --warn:#b4541a;
+  --radius:16px; --fs:16px;
+}
+body.pal-protan, body.pal-deutan{ --food:#E69F00; --move:#0072B2; --ther:#CC79A7; --ok:#0072B2; --warn:#D55E00; --accent:#0072B2; }
+body.pal-tritan{ --food:#D55E00; --move:#3d3d3d; --ther:#CC79A7; --ok:#3d3d3d; --warn:#D55E00; --accent:#b0005a; }
+body.big{ --fs:19px; }
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:400 var(--fs)/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:460px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:90px}
+header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+header.top .logo{font-weight:800;font-size:1.25em;flex:1;color:var(--accent);background:none;border:0;text-align:left;padding:0;cursor:pointer}
+.iconbtn{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:1.2em;cursor:pointer;color:var(--ink)}
+nav.menu{position:absolute;right:12px;top:62px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);min-width:240px;z-index:30;padding:6px}
+nav.menu button{display:flex;gap:10px;width:100%;text-align:left;padding:12px;border:0;background:none;font:inherit;border-radius:10px;cursor:pointer;color:var(--ink)}
+nav.menu button:hover,nav.menu button:focus-visible{background:var(--bg)}
+nav.menu hr{border:0;border-top:1px solid var(--line);margin:6px}
+main{padding:16px}
+h1{font-size:1.5em;margin:.2em 0 .4em;line-height:1.2}
+h2{font-size:1.15em;margin:1.2em 0 .5em}
+p{margin:.4em 0}
+.muted{color:var(--muted)}
+.small{font-size:.88em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:12px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:600 1em system-ui,sans-serif;cursor:pointer;width:100%;margin-top:10px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.sm{min-height:40px;width:auto;padding:6px 14px;margin:4px 4px 0 0;font-size:.92em}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.linkbtn{background:none;border:0;color:var(--accent);text-decoration:underline;font:inherit;cursor:pointer;padding:8px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input[type=text],input[type=number],input[type=email],input[type=tel],input[type=date],select{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #b9c4bf;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:12px 0}
+.check input{width:22px;height:22px;flex:none;margin-top:2px}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.area{display:flex;gap:14px;align-items:center;border-left:8px solid var(--c);cursor:pointer;width:100%;text-align:left;font:inherit;color:var(--ink)}
+.area .ico{font-size:2em;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,#fff);flex:none}
+.area .t{font-weight:700;font-size:1.1em}
+.c-food{--c:var(--food)} .c-move{--c:var(--move)} .c-ther{--c:var(--ther)}
+.bar{height:14px;background:#e6ebe8;border-radius:99px;overflow:hidden;margin:6px 0;border:1px solid var(--line)}
+.bar>span{display:block;height:100%;background:var(--c,var(--accent));border-radius:99px;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.25) 0 6px,transparent 6px 12px)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.85em;font-weight:600;border:1.5px solid currentColor}
+.ok{color:var(--ok)} .warn{color:var(--warn)}
+ul.list{list-style:none;padding:0;margin:0}
+ul.list li{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+ul.list li:last-child{border-bottom:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font:inherit;font-size:.9em;cursor:pointer;color:var(--ink)}
+.seg{display:flex;border:2px solid var(--accent);border-radius:12px;overflow:hidden;margin:8px 0}
+.seg button{flex:1;padding:10px;border:0;background:var(--card);font:600 .95em system-ui;cursor:pointer;color:var(--accent)}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.big-num{font-size:2.2em;font-weight:800;line-height:1}
+.rank li.me{font-weight:800;background:color-mix(in srgb,var(--accent) 10%,#fff);border-radius:8px;padding-left:8px;padding-right:8px}
+#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;width:min(440px,92vw);z-index:60;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:#1d2421;color:#fff;padding:12px 16px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:tin .3s ease}
+.toast.pts{background:var(--accent);font-size:1.15em;font-weight:700;text-align:center}
+@keyframes tin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fab{position:fixed;right:max(16px,calc(50% - 214px));bottom:86px;width:62px;height:62px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:1.6em;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;z-index:25}
+dialog{border:0;border-radius:18px;padding:20px;width:min(420px,92vw);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.welcome{min-height:80vh;display:grid;place-items:center;text-align:center}
+.welcome .heart{font-size:5em;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.welcome h1{animation:tin .8s ease both .3s}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.qr{display:block;margin:10px auto;width:160px;height:160px;background:#fff;padding:6px;border:1px solid var(--line);border-radius:8px}
+.feed li{font-size:.92em}
+.steps{display:flex;gap:4px;margin-bottom:8px}.steps span{flex:1;height:5px;border-radius:9px;background:var(--line)}.steps span.on{background:var(--accent)}
+.archcard{border-left:8px solid var(--c)}
+details summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="#main" class="sr">Vai al contenuto</a>
+  <div id="hdr"></div>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div id="toasts" aria-live="polite" aria-atomic="false"></div>
+<dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+
+<script>
+/* ===================== DATI STATICI ===================== */
+const KEY='funfit-v1';
+const BANDS={teen:'14–17 anni',adult:'18–64 anni',senior:'65+ anni'};
+const ALL=['teen','adult','senior'];
+const MOVE_TARGET={teen:420,adult:150,senior:150};
+// Lista curata ispirata alle raccomandazioni OMS "Healthy diet". h = fasce per cui l'alimento conta come salutare
+const FOODS=[
+ ...['Mela','Banana','Arancia','Pera','Kiwi','Fragole','Frutti di bosco','Uva','Albicocche','Pesca'].map(n=>({n,c:'Frutta',h:ALL})),
+ ...['Insalata','Spinaci','Broccoli','Carote','Zucchine','Pomodori','Peperoni','Cavolfiore','Melanzane','Finocchi'].map(n=>({n,c:'Verdura',h:ALL})),
+ ...['Lenticchie','Ceci','Fagioli','Piselli'].map(n=>({n,c:'Legumi',h:ALL})),
+ ...['Pasta integrale','Riso integrale','Pane integrale','Fiocchi d\'avena','Farro','Orzo'].map(n=>({n,c:'Cereali integrali',h:ALL})),
+ ...['Noci','Mandorle','Nocciole'].map(n=>({n,c:'Frutta secca (non salata)',h:ALL})),
+ ...['Salmone','Merluzzo','Sgombro','Sardine','Alici'].map(n=>({n,c:'Pesce',h:ALL})),
+ ...['Pollo','Tacchino','Uova','Yogurt bianco','Latte parzialmente scremato','Olio extravergine d\'oliva','Acqua'].map(n=>({n,c:'Proteine e altro',h:ALL})),
+ {n:'Latte intero',c:'Latticini',h:['teen']},
+ {n:'Cioccolato fondente 70%',c:'Altro',h:['adult','senior']},
+ ...['Patatine fritte','Merendine','Bibite zuccherate','Caramelle','Salumi','Würstel','Energy drink','Alcolici','Hamburger fast food','Snack salati','Succo di frutta zuccherato','Cornetto','Pizza fritta'].map(n=>({n,c:'Da limitare',h:[]})),
+];
+const MOVE_TYPES=['Camminata','Corsa','Bicicletta','Nuoto','Palestra','Yoga / Pilates','Ballo','Esercizi di riabilitazione','Altro'];
+const PUBLIC_GROUPS=['Camminatori Roma','Mangia Sano','Over 65 in forma','Studenti Attivi'];
+const BOT_NAMES=['Luna','Marco_fit','Gio88','Sole','Teo','Bea','Ale_run','Nonna Rosa','Fede','Kiki','Sam','Vale','Pippo','Ire'];
+const CARDS={
+ food:[
+  ['5 porzioni al giorno','L\'OMS raccomanda almeno 400 g di frutta e verdura al giorno, circa 5 porzioni. Patate e tuberi amidacei non contano.'],
+  ['Zuccheri liberi','Gli zuccheri aggiunti (e quelli di miele, sciroppi e succhi) dovrebbero restare sotto il 10% delle calorie giornaliere, meglio ancora sotto il 5%.'],
+  ['Meno sale','Meno di 5 g di sale al giorno, circa un cucchiaino raso. Meglio se iodato. Attenzione al sale "nascosto" in salumi, formaggi e snack.'],
+  ['Grassi buoni','Preferisci i grassi insaturi (olio extravergine, pesce, frutta secca) a quelli saturi (burro, carni grasse) ed evita i grassi trans industriali.'],
+  ['Legumi e cereali integrali','Sono fonti preziose di fibre e proteine vegetali: aiutano la sazietà e la salute intestinale.'],
+  ['Bevi acqua','L\'acqua è la bevanda migliore: sostituirla alle bibite zuccherate è uno dei cambi più efficaci che puoi fare.'],
+ ],
+ move:[
+  ['Quanto muoversi (adulti)','L\'OMS consiglia 150–300 minuti a settimana di attività moderata, oppure 75–150 minuti di attività vigorosa.'],
+  ['Forza muscolare','Almeno 2 giorni a settimana inserisci esercizi di rafforzamento dei grandi gruppi muscolari.'],
+  ['Ragazzi 5–17 anni','In media 60 minuti al giorno di attività moderata-vigorosa, con attività intense almeno 3 giorni a settimana.'],
+  ['Over 65: l\'equilibrio','Oltre all\'attività aerobica, 3 giorni a settimana di esercizi di equilibrio e forza aiutano a prevenire le cadute.'],
+  ['Ogni movimento conta','Ridurre il tempo da seduti fa bene: alzati spesso, fai le scale, cammina mentre telefoni.'],
+  ['Progressione graduale','Parti con poco e aumenta gradualmente durata e intensità: è il modo migliore per non farsi male e non mollare.'],
+ ],
+ ther:[
+  ['Aderenza alla terapia','Segui dosi e orari prescritti e non interrompere una terapia senza averne parlato con il medico.'],
+  ['Crea un\'abitudine','Associa l\'assunzione a un gesto quotidiano (colazione, lavarsi i denti): è più difficile dimenticarla.'],
+  ['Conservazione','Conserva i farmaci in luogo fresco e asciutto, lontano dalla portata dei bambini, e non condividerli con altri.'],
+  ['Esercizi a casa','Nella riabilitazione la costanza degli esercizi a casa conta quanto le sedute con il fisioterapista.'],
+  ['Occhio alle interazioni','Informa sempre medico o farmacista di integratori e altri farmaci che assumi.'],
+  ['Farmaci scaduti','Non buttarli nei rifiuti: usa gli appositi contenitori presenti nelle farmacie.'],
+ ]
+};
+const AREA={food:{ico:'🥗',name:'Alimentazione',scr:'food'},move:{ico:'🏃',name:'Movimento',scr:'move'},ther:{ico:'💊',name:'Terapie',scr:'ther'}};
+
+/* ===================== STATO ===================== */
+function fresh(){return{scr:'intro',onboarded:false,consent:{},user:null,goals:{move:null,ther:[]},mode:null,groups:[],pending:[],
+  log:{food:[],move:[],ther:[]},archive:[],feed:[],notified:{},myNotified:null,set:{pal:'std',big:false,tts:false},weekNo:1}}
+let S; try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){} if(!S)S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){/* storage non disponibile: stato solo in memoria */}};
+let ui={foodSrc:'meal',menu:false,groupTab:null};
+
+/* ===================== UTILITY ===================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>ds(new Date());
+const addDays=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return ds(d)};
+function weekStart(){const d=new Date();const wd=(d.getDay()+6)%7;d.setDate(d.getDate()-wd);return ds(d)}
+const weekEnd=()=>addDays(weekStart(),6);
+const inWeek=s=>s>=weekStart()&&s<=weekEnd();
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const uid=()=>Math.random().toString(36).slice(2,9);
+function band(){if(!S.user)return'adult';const age=new Date().getFullYear()-S.user.year;return age<18?'teen':age>=65?'senior':'adult'}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
+
+/* ===================== PUNTEGGIO ===================== */
+function foodToday(){return S.log.food.filter(f=>f.date===today())}
+function foodPtsWeek(){return S.log.food.filter(f=>inWeek(f.date)).reduce((a,f)=>a+f.pts,0)}
+function moveMinWeek(){return S.log.move.filter(m=>inWeek(m.date)).reduce((a,m)=>a+m.min,0)}
+function movePts(){const t=S.goals.move||MOVE_TARGET[band()];return Math.round(Math.min(moveMinWeek()/t,1)*200)}
+function therTasks(t){ // dosi previste in questa settimana
+  const a=weekStart()>t.start?weekStart():t.start, b=weekEnd()<t.end?weekEnd():t.end;
+  if(a>b)return 0;
+  if(t.per==='week')return t.doses;
+  const days=Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5)+1;
+  return days*t.doses;
+}
+function therDone(t){return Math.min(S.log.ther.filter(x=>x.tid===t.id&&inWeek(x.date)).length,therTasks(t))}
+function therTot(){let n=0,d=0;S.goals.ther.forEach(t=>{n+=therTasks(t);d+=therDone(t)});return{n,d}}
+function therPts(){const {n,d}=therTot();return n?Math.round(d/n*200):0}
+function weekPts(){return foodPtsWeek()+movePts()+therPts()}
+
+/* ===================== VOCE ===================== */
+function say(txt){if(!S.set.tts||!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='it-IT';speechSynthesis.speak(u)}
+function sayForce(txt){if(!('speechSynthesis' in window)){toast('Sintesi vocale non supportata da questo browser');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='it-IT';speechSynthesis.speak(u)}
+
+/* ===================== NOTIFICHE ===================== */
+function toast(msg,cls=''){const t=document.createElement('div');t.className='toast '+cls;t.textContent=msg;$('#toasts').appendChild(t);setTimeout(()=>t.remove(),cls?3200:4500)}
+function pointsFeedback(delta,msg){
+  if(delta>0){toast(`+${delta} punti! ${msg||''}`,'pts');say(`Hai guadagnato ${delta} punti. ${msg||''}`)}
+  else{toast(msg||'Nessun punto assegnato');say(msg||'Nessun punto assegnato')}
+  // notifica ai membri dei gruppi (max 1 al giorno)
+  if(delta>0&&S.groups.length&&S.myNotified!==today()){S.myNotified=today();save();
+    setTimeout(()=>toast(`📣 I tuoi gruppi hanno ricevuto: "${S.user.nick} si è preso/a cura di sé"`),900)}
+}
+function botTick(){
+  if(!S.onboarded||!S.groups.length)return;
+  const g=pick(S.groups), b=pick(g.members.filter(m=>m.bot)); if(!b)return;
+  b.pts+=rnd(15,60);
+  const k=g.id+':'+b.nick;
+  if(S.notified[k]!==today()){S.notified[k]=today();
+    const msg=`${b.nick} si è preso/a cura di sé`;
+    S.feed.unshift({t:new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}),g:g.name,msg});S.feed=S.feed.slice(0,20);
+    toast(`💚 ${msg} · ${g.name}`);}
+  save(); if(['home','rank'].includes(S.scr))render();
+}
+setTimeout(botTick,7000); setInterval(botTick,22000);
+
+/* ===================== GRUPPI ===================== */
+function makeGroup(name,type,nBots){
+  const used=new Set();const members=[{nick:S.user?S.user.nick:'Tu',me:true,pts:0}];
+  for(let i=0;i<nBots;i++){let n;do{n=pick(BOT_NAMES)}while(used.has(n));used.add(n);members.push({nick:n,bot:true,pts:rnd(60,380)})}
+  return{id:uid(),name,type,members};
+}
+const allGroupNames=()=>[...PUBLIC_GROUPS,...S.groups.map(g=>g.name)].map(norm);
+function canJoin(){if(S.groups.length+S.pending.length>=3){toast('Puoi partecipare al massimo a 3 gruppi');return false}return true}
+function qrSvg(seed){
+  let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;
+  const N=21;let r='';const rand=()=>{h^=h<<13;h>>>=0;h^=h>>17;h^=h<<5;h>>>=0;return h%2};
+  const finder=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3"/>`;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue;if(rand())r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
+  return `<svg class="qr" viewBox="0 0 21 21" role="img" aria-label="QR code del gruppo ${esc(seed)} (simulato)">${r}${finder(0,0)}${finder(14,0)}${finder(0,14)}</svg>`;
+}
+function groupManager(){
+  const list=S.groups.map(g=>`<li><span><b>${esc(g.name)}</b><br><span class="small muted">${g.members.length} membri · ${g.type==='random'?'casuale, anonimo':g.type==='created'?'creato da te':'pubblico'}</span></span>
+    <button class="btn sm ghost" data-act="leave" data-id="${g.id}" aria-label="Esci dal gruppo ${esc(g.name)}">Esci</button></li>`).join('');
+  const pend=S.pending.map(p=>`<li><span>${esc(p)}</span><span class="pill warn">⏳ in attesa</span></li>`).join('');
+  const full=S.groups.length+S.pending.length>=3;
+  const tab=ui.groupTab;
+  return `<div class="card"><h2 style="margin-top:0">I tuoi gruppi <span class="small muted">(${S.groups.length+S.pending.length}/3)</span></h2>
+   ${list||pend?`<ul class="list">${list}${pend}</ul>`:'<p class="muted">Non fai ancora parte di nessun gruppo.</p>'}</div>
+  ${full?'<p class="muted">Hai raggiunto il massimo di 3 gruppi.</p>':`
+  <div class="seg" role="group" aria-label="Come vuoi entrare in un gruppo">
+   <button data-act="gtab" data-v="join" aria-pressed="${tab==='join'}">Unisciti</button>
+   <button data-act="gtab" data-v="create" aria-pressed="${tab==='create'}">Crea</button>
+   <button data-act="gtab" data-v="random" aria-pressed="${tab==='random'}">Casuale</button></div>
+  ${tab==='join'?`<form class="card" data-form="join"><label for="jn">Nome del gruppo</label>
+     <input id="jn" name="name" type="text" required placeholder="es. Camminatori Roma" list="pubg"><datalist id="pubg">${PUBLIC_GROUPS.map(n=>`<option value="${n}">`).join('')}</datalist>
+     <p class="small muted">Il creatore del gruppo dovrà accettare la tua richiesta.</p><button class="btn">Invia richiesta</button></form>`:''}
+  ${tab==='create'?`<form class="card" data-form="create"><label for="cn">Nome del gruppo (unico)</label><input id="cn" name="name" type="text" required maxlength="30">
+     <label for="ci">ID utenti da invitare <span class="muted small">(facoltativo, separati da virgola)</span></label><input id="ci" name="ids" type="text" placeholder="FF-1234, FF-5678">
+     <button class="btn">Crea gruppo</button></form>`:''}
+  ${tab==='random'?`<div class="card"><p>Entrerai in un gruppo casuale con posti liberi. Resterai <b>anonimo</b>: gli altri vedranno solo il tuo nickname.</p><button class="btn" data-act="random">Unisciti a un gruppo casuale</button></div>`:''}`}`;
+}
+
+/* ===================== SCHERMATE ===================== */
+const steps=n=>`<div class="steps" aria-label="Passo ${n} di 5">${[1,2,3,4,5].map(i=>`<span class="${i<=n?'on':''}"></span>`).join('')}</div>`;
+const area=(k,extra)=>`<button class="card area c-${k}" data-act="go" data-v="${AREA[k].scr}"><span class="ico" aria-hidden="true">${AREA[k].ico}</span><span style="flex:1"><span class="t">${AREA[k].name}</span><br>${extra}</span></button>`;
+const bar=(v,max,k,label)=>`<div class="bar c-${k}" role="progressbar" aria-label="${label}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${Math.min(v,max)}"><span style="width:${max?Math.min(100,v/max*100):0}%"></span></div>`;
+function therapyForm(){return `<form class="card" data-form="ther"><h2 style="margin-top:0">Aggiungi una terapia</h2>
+  <label for="tn">Nome</label><input id="tn" name="name" type="text" required placeholder="es. Vitamina D, Fisioterapia ginocchio">
+  <div class="row"><div><label for="tc">Categoria</label><select id="tc" name="cat"><option>Farmaco</option><option>Terapia fisica</option></select></div>
+  <div><label for="tk">Tipo</label><select id="tk" name="kind"><option>Abituale</option><option>Riabilitativa (prescritta)</option></select></div></div>
+  <div class="row"><div><label for="td">Posologia</label><input id="td" name="doses" type="number" min="1" max="10" value="1" required></div>
+  <div><label for="tp">Frequenza</label><select id="tp" name="per"><option value="day">volte al giorno</option><option value="week">volte a settimana</option></select></div></div>
+  <div class="row"><div><label for="ts">Inizio</label><input id="ts" name="start" type="date" value="${today()}" required></div>
+  <div><label for="te">Fine</label><input id="te" name="end" type="date" value="${addDays(today(),30)}" required></div></div>
+  <button class="btn">Aggiungi terapia</button>
+  <div class="chips" aria-label="Esempi rapidi"><button type="button" class="chip" data-act="preset" data-v="0">+ Vitamina D, 1/giorno</button><button type="button" class="chip" data-act="preset" data-v="1">+ Fisioterapia, 3/settimana</button></div></form>`}
+function therList(edit){return S.goals.ther.length?`<ul class="list">${S.goals.ther.map(t=>`<li><span><b>${esc(t.name)}</b><br><span class="small muted">${esc(t.cat)} · ${esc(t.kind)} · ${t.doses} ${t.per==='day'?'al giorno':'a settimana'} · fino al ${t.end.split('-').reverse().join('/')}</span></span>${edit?`<button class="btn sm ghost" data-act="delther" data-id="${t.id}" aria-label="Rimuovi ${esc(t.name)}">Rimuovi</button>`:''}</li>`).join('')}</ul>`:'<p class="muted">Nessuna terapia inserita.</p>'}
+
+const SCR={
+intro:()=>`<div style="text-align:center;padding-top:10px"><div style="font-size:3.4em" aria-hidden="true">💚</div><h1>FunFit</h1>
+ <p class="muted">L'app che ti aiuta a prenderti cura di te, un obiettivo alla volta. Guadagna punti, sfida i tuoi amici e sblocca approfondimenti.</p></div>
+ <h2>Le 3 aree</h2>
+ <div class="card area c-food" style="cursor:default"><span class="ico" aria-hidden="true">🥗</span><span><span class="t">Alimentazione</span><br><span class="small">Inserisci la spesa o i pasti: guadagni punti per gli alimenti salutari secondo l'OMS per la tua fascia d'età.</span></span></div>
+ <div class="card area c-move" style="cursor:default"><span class="ico" aria-hidden="true">🏃</span><span><span class="t">Movimento</span><br><span class="small">Registra allenamenti o una semplice passeggiata, con la sua durata.</span></span></div>
+ <div class="card area c-ther" style="cursor:default"><span class="ico" aria-hidden="true">💊</span><span><span class="t">Terapie</span><br><span class="small">Tieni traccia delle terapie abituali (farmaci, terapie fisiche) e di quelle riabilitative prescritte dal medico.</span></span></div>
+ <button class="btn" data-act="go" data-v="terms">Inizia</button>
+ <button class="btn ghost" data-act="demo-profile">⚡ Carica profilo demo (salta la registrazione)</button>`,
+
+terms:()=>`${steps(1)}<h1>Termini e condizioni</h1>
+ <div class="card small" style="max-height:34vh;overflow:auto" tabindex="0" aria-label="Testo dei termini">
+ <p><b>1. Finalità.</b> FunFit è un'app di benessere che incentiva abitudini sane tramite obiettivi e punteggi.</p>
+ <p><b>2. Non è un dispositivo medico.</b> FunFit non fornisce diagnosi né consigli medici e non sostituisce il parere del medico. Non modificare mai una terapia senza consultarlo.</p>
+ <p><b>3. Dati.</b> I dati inseriti sono dichiarati dall'utente. Nei gruppi è visibile solo il nickname e il punteggio.</p>
+ <p><b>4. Età minima.</b> L'app è riservata a persone dai 14 anni in su.</p>
+ <p><b>5. Dati relativi alla salute.</b> Le informazioni sulle terapie sono dati sanitari: vengono trattati solo con il tuo consenso esplicito e separato.</p></div>
+ <form data-form="terms">
+ <label class="check"><input type="checkbox" name="tc" required> Accetto i termini e condizioni e l'informativa privacy</label>
+ <label class="check"><input type="checkbox" name="med" required> Ho capito che FunFit non è un dispositivo medico e non sostituisce il medico</label>
+ <label class="check"><input type="checkbox" name="health" required> Acconsento al trattamento dei miei dati relativi alla salute (terapie)</label>
+ <button class="btn">Accetta e continua</button></form>`,
+
+reg:()=>`${steps(2)}<h1>Registrazione</h1><form data-form="reg">
+ <label for="nick">Nickname <span class="small muted">(visibile agli altri)</span></label><input id="nick" name="nick" type="text" required minlength="3" maxlength="20" autocomplete="nickname">
+ <label for="year">Anno di nascita</label><input id="year" name="year" type="number" required min="1910" max="${new Date().getFullYear()}" inputmode="numeric">
+ <fieldset style="border:0;padding:0;margin:12px 0 0"><legend style="font-weight:600">Contatto</legend>
+  <div class="row"><label class="check"><input type="radio" name="ctype" value="email" checked> E-mail</label><label class="check"><input type="radio" name="ctype" value="tel"> Telefono</label></div></fieldset>
+ <label for="contact">E-mail o numero di telefono</label><input id="contact" name="contact" type="text" required autocomplete="email">
+ <p class="small muted" id="regerr" role="alert"></p>
+ <button class="btn">Continua</button></form>`,
+
+goals:()=>{const b=band(),t=MOVE_TARGET[b];return `${steps(3)}<h1>I tuoi obiettivi</h1>
+ <p class="muted small">Potrai modificarli in qualsiasi momento dalle Impostazioni.</p>
+ <div class="card c-move" style="border-left:8px solid var(--move)"><h2 style="margin-top:0">🏃 Movimento</h2>
+  <p class="small">L'OMS raccomanda per la fascia <b>${BANDS[b]}</b> almeno <b>${t} minuti</b> a settimana di attività ${b==='teen'?'(in media 60 al giorno)':'moderata'}. Puoi alzare l'asticella.</p>
+  <label for="mt">Obiettivo settimanale (minuti)</label><input id="mt" type="number" min="${t}" step="10" value="${S.goals.move||t}"></div>
+ <div class="card" style="border-left:8px solid var(--food)"><h2 style="margin-top:0">🥗 Alimentazione</h2>
+  <p class="small">Nessun obiettivo da impostare: ogni alimento salutare secondo l'OMS per la tua fascia d'età vale <b>50 punti</b> (max 5 al giorno).</p></div>
+ <div class="card" style="border-left:8px solid var(--ther)"><h2 style="margin-top:0">💊 Terapie</h2>${therList(true)}</div>
+ ${therapyForm()}
+ <p class="small warn" id="gerr" role="alert"></p>
+ <button class="btn" data-act="goals-next">Continua</button>`},
+
+mode:()=>`${steps(4)}<h1>Come vuoi giocare?</h1>
+ <div class="seg" role="group" aria-label="Modalità di gioco"><button data-act="mode" data-v="solo" aria-pressed="${S.mode==='solo'}">🙋 Individuale</button><button data-act="mode" data-v="group" aria-pressed="${S.mode==='group'}">👥 Gruppo</button></div>
+ ${S.mode==='solo'?'<div class="card"><p>In modalità individuale vinci un approfondimento ogni settimana in cui completi il <b>100%</b> degli obiettivi di Movimento e Terapie.</p></div>':''}
+ ${S.mode==='group'?groupManager():''}
+ <p class="small muted">Potrai cambiare modalità dalle Impostazioni.</p>
+ <button class="btn" data-act="mode-next" ${S.mode?'':'disabled'}>Completa la registrazione</button>`,
+
+welcome:()=>`<div class="welcome"><div><div class="heart" aria-hidden="true">💚</div><h1>Benvenuto in Fun Fit.<br>Ora puoi cominciare a prenderti cura di te!</h1>
+ <p class="muted">Il tuo ID è <b>${esc(S.user.id)}</b>: condividilo per farti invitare nei gruppi.</p><button class="btn" data-act="finish">Vai alla home</button></div></div>`,
+
+home:()=>{const ft=foodToday(),fp=ft.filter(f=>f.pts>0).length,t=S.goals.move,mm=moveMinWeek(),{n,d}=therTot();
+ return `<h1>Ciao ${esc(S.user.nick)} 👋</h1>
+ <div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><span class="muted small">Punti di questa settimana</span><div class="big-num">${weekPts()}</div></div><button class="btn sm ghost" data-act="go" data-v="rank">🏆 Classifica</button></div>
+ <h2>Cosa hai fatto oggi?</h2>
+ ${area('food',`<span class="small">Oggi: ${fp}/5 alimenti a punti · ${foodPtsWeek()} pt settimana</span>`)}
+ ${area('move',`<span class="small">${mm}/${t} min settimana · ${movePts()}/200 pt</span>${bar(mm,t,'move','Minuti di movimento')}`)}
+ ${area('ther',`<span class="small">${d}/${n} dosi/sedute · ${therPts()}/200 pt</span>${bar(d,n,'ther','Terapie completate')}`)}
+ ${S.groups.length?`<h2>Attività dei tuoi gruppi</h2><div class="card">${S.feed.length?`<ul class="list feed">${S.feed.slice(0,5).map(f=>`<li><span>💚 ${esc(f.msg)}<br><span class="small muted">${esc(f.g)}</span></span><span class="small muted">${f.t}</span></li>`).join('')}</ul>`:'<p class="muted">Ancora nessuna attività oggi.</p>'}</div>`:''}`},
+
+food:()=>{const ft=foodToday(),fp=ft.filter(f=>f.pts>0).length;
+ return `<h1>🥗 Alimentazione</h1>
+ <div class="seg" role="group" aria-label="Cosa vuoi inserire"><button data-act="fsrc" data-v="meal" aria-pressed="${ui.foodSrc==='meal'}">🍽️ Pasto consumato</button><button data-act="fsrc" data-v="shop" aria-pressed="${ui.foodSrc==='shop'}">🛒 Lista della spesa</button></div>
+ <form class="card" data-form="food"><label for="fi">${ui.foodSrc==='meal'?'Cosa hai mangiato?':'Cosa hai comprato? (separa con la virgola)'}</label>
+ <input id="fi" name="f" type="text" required list="foods" autocomplete="off" placeholder="${ui.foodSrc==='meal'?'es. Lenticchie':'es. mela, pane integrale, yogurt bianco'}">
+ <datalist id="foods">${FOODS.map(f=>`<option value="${esc(f.n)}">`).join('')}</datalist>
+ <button class="btn">Aggiungi</button>
+ <div class="chips" aria-label="Suggerimenti">${['Mela','Insalata','Ceci','Salmone','Pasta integrale','Yogurt bianco','Patatine fritte'].map(n=>`<button type="button" class="chip" data-act="quickfood" data-v="${n}">${n}</button>`).join('')}</div></form>
+ <div class="card"><p><b>Oggi:</b> ${fp}/5 alimenti a punti <span class="pill ${fp>=5?'warn':'ok'}">${fp>=5?'⚠ limite raggiunto':'✓ '+(5-fp)+' disponibili'}</span></p>
+ ${bar(fp,5,'food','Alimenti a punti oggi')}
+ ${ft.length?`<ul class="list">${ft.map(f=>`<li><span>${f.src==='shop'?'🛒':'🍽️'} ${esc(f.name)}${f.note?`<br><span class="small muted">${esc(f.note)}</span>`:''}</span><b class="${f.pts?'ok':'muted'}">${f.pts?'✓ +'+f.pts:'0'}</b></li>`).join('')}</ul>`:'<p class="muted">Nessun alimento inserito oggi.</p>'}</div>
+ <p class="small muted">Punti solo per gli alimenti salutari secondo le raccomandazioni OMS per la tua fascia d'età (${BANDS[band()]}). Lo stesso alimento conta una volta al giorno.</p>`},
+
+move:()=>{const t=S.goals.move,mm=moveMinWeek(),wk=S.log.move.filter(m=>inWeek(m.date));
+ return `<h1>🏃 Movimento</h1>
+ <div class="card"><p><b>${mm}</b> / ${t} minuti questa settimana · <b>${movePts()}</b>/200 punti</p>${bar(mm,t,'move','Minuti di movimento')}
+ ${mm>=t?'<p class="ok"><b>✓ Obiettivo settimanale raggiunto!</b></p>':`<p class="small muted">Mancano ${t-mm} minuti all'obiettivo.</p>`}</div>
+ <form class="card" data-form="move"><label for="mty">Attività</label><select id="mty" name="type">${MOVE_TYPES.map(m=>`<option>${m}</option>`).join('')}</select>
+ <label for="mmin">Durata (minuti)</label><input id="mmin" name="min" type="number" min="5" max="600" required value="30">
+ <div class="chips">${[15,30,45,60].map(v=>`<button type="button" class="chip" data-act="setmin" data-v="${v}">${v} min</button>`).join('')}</div>
+ <button class="btn">Registra sessione</button></form>
+ <h2>Sessioni della settimana</h2><div class="card">${wk.length?`<ul class="list">${wk.slice().reverse().map(m=>`<li><span>${esc(m.type)}<br><span class="small muted">${m.date.split('-').reverse().join('/')}</span></span><b>${m.min} min</b></li>`).join('')}</ul>`:'<p class="muted">Nessuna sessione ancora.</p>'}</div>`},
+
+ther:()=>{const {n,d}=therTot();
+ return `<h1>💊 Terapie</h1>
+ <div class="card"><p><b>${d}</b> / ${n} dosi o sedute questa settimana · <b>${therPts()}</b>/200 punti</p>${bar(d,n,'ther','Terapie completate')}
+ <p class="small muted">Ogni dose o seduta completata vale ${n?Math.round(200/n*10)/10:0} punti.</p></div>
+ ${S.goals.ther.map(t=>{const tot=therTasks(t),done=therDone(t),td=S.log.ther.filter(x=>x.tid===t.id&&x.date===today()).length;
+   const capped=done>=tot||(t.per==='day'&&td>=t.doses);
+   return `<div class="card" style="border-left:8px solid var(--ther)"><p><b>${esc(t.name)}</b> <span class="small muted">· ${esc(t.cat)} · ${esc(t.kind)}</span></p>
+   <p class="small">Posologia: ${t.doses} ${t.per==='day'?'al giorno':'a settimana'}${t.per==='day'?` · oggi ${td}/${t.doses}`:''} · settimana ${done}/${tot}</p>
+   ${bar(done,tot,'ther','Avanzamento '+t.name)}
+   <button class="btn" data-act="dose" data-id="${t.id}" ${capped||!tot?'disabled':''}>${capped?'✓ Completato':'Segna come fatto'}</button></div>`}).join('')||'<p class="muted">Nessuna terapia. Aggiungine una dalle Impostazioni.</p>'}`},
+
+rank:()=>{
+ const solo=S.mode==='solo'||!S.groups.length;
+ return `<h1>🏆 Classifica</h1><p class="muted small">Settimana ${S.weekNo} · si chiude domenica alle 23:59. Vince il primo di ogni gruppo.</p>
+ ${solo?`<div class="card"><h2 style="margin-top:0">Modalità individuale</h2><p>Completa il 100% di Movimento e Terapie per vincere il premio.</p>
+   <p>🏃 Movimento ${Math.round(movePts()/2)}%</p>${bar(movePts(),200,'move','Movimento')}<p>💊 Terapie ${Math.round(therPts()/2)}%</p>${bar(therPts(),200,'ther','Terapie')}</div>`:''}
+ ${S.groups.map(g=>{g.members.find(m=>m.me).pts=weekPts();const ms=g.members.slice().sort((a,b)=>b.pts-a.pts);
+   return `<div class="card"><h2 style="margin-top:0">${esc(g.name)}</h2><ol class="list rank" style="list-style:none;padding:0">${ms.map((m,i)=>`<li class="${m.me?'me':''}"><span>${i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1)+'.'} ${esc(m.nick)}${m.me?' (tu)':''}</span><b>${m.pts} pt</b></li>`).join('')}</ol></div>`}).join('')}
+ <button class="btn ghost" data-act="endweek">⏭️ Simula fine settimana (demo)</button>`},
+
+info:()=>`<h1>ℹ️ Come funziona</h1>
+ <div class="card"><h2 style="margin-top:0">🥗 Alimentazione</h2><p>50 punti per ogni alimento salutare (secondo le raccomandazioni OMS per la tua fascia d'età) acquistato o consumato. Lo stesso alimento conta una volta al giorno, fino a 5 alimenti a punti al giorno.</p></div>
+ <div class="card"><h2 style="margin-top:0">🏃 Movimento e 💊 Terapie</h2><p>Per ciascuna area puoi ottenere fino a <b>200 punti</b> a settimana. Se completi il 100% degli obiettivi li ottieni tutti, altrimenti ricevi la percentuale corrispondente. I punti si accumulano già a ogni attività registrata.</p></div>
+ <div class="card"><h2 style="margin-top:0">🏆 Classifica e premi</h2><p>La settimana va da lunedì a domenica. Il primo classificato di ogni gruppo vince un approfondimento didattico su un'area a scelta. Chi gioca da solo lo vince completando il 100% degli obiettivi di Movimento e Terapie. Gli approfondimenti restano nell'Archivio.</p></div>
+ <div class="card"><h2 style="margin-top:0">🔒 Privacy</h2><p>Negli altri gruppi sei visibile solo con il nickname e il punteggio. I dati sulle terapie sono dati sanitari e li trattiamo solo con il tuo consenso esplicito. FunFit non è un dispositivo medico e non sostituisce il medico.</p>
+ <p class="small muted">In questo prototipo tutti i dati restano solo su questo dispositivo.</p></div>`,
+
+arch:()=>{const has=S.archive;return `<h1>📚 Archivio</h1><p class="muted">Gli approfondimenti che hai vinto.</p>
+ ${has.length?has.map(([k,i])=>`<div class="card archcard c-${k}"><p class="small muted">${AREA[k].ico} ${AREA[k].name}</p><h2 style="margin:.2em 0">${esc(CARDS[k][i][0])}</h2><p>${esc(CARDS[k][i][1])}</p><button class="btn sm ghost" data-act="read" data-v="${esc(CARDS[k][i][0]+'. '+CARDS[k][i][1])}">🔊 Ascolta</button></div>`).join(''):'<div class="card"><p class="muted">Ancora nessun approfondimento. Vinci la classifica settimanale per sbloccarne uno!</p></div>'}
+ <p class="small muted">Sbloccati: ${has.length}/${Object.values(CARDS).flat().length}</p>`},
+
+set:()=>`<h1>⚙️ Impostazioni</h1>
+ <h2>🏃 Obiettivo movimento</h2><div class="card"><label for="smt">Minuti a settimana (min. OMS: ${MOVE_TARGET[band()]})</label><div class="row"><input id="smt" type="number" min="${MOVE_TARGET[band()]}" step="10" value="${S.goals.move}"><button class="btn sm" style="flex:0" data-act="savemove">Salva</button></div></div>
+ <h2>💊 Terapie</h2><div class="card">${therList(true)}</div>${therapyForm()}
+ <h2>👥 Modalità di gioco</h2>
+ <div class="seg" role="group" aria-label="Modalità di gioco"><button data-act="mode" data-v="solo" aria-pressed="${S.mode==='solo'}">🙋 Individuale</button><button data-act="mode" data-v="group" aria-pressed="${S.mode==='group'}">👥 Gruppo</button></div>
+ ${S.mode==='group'?groupManager():''}
+ <h2>♿ Accessibilità</h2><div class="card">
+ <label for="pal">Colori</label><select id="pal" data-change="pal">
+  ${[['std','Standard'],['protan','Protanopia (rosso)'],['deutan','Deuteranopia (verde)'],['tritan','Tritanopia (blu-giallo)']].map(([v,l])=>`<option value="${v}" ${S.set.pal===v?'selected':''}>${l}</option>`).join('')}</select>
+ <label class="check"><input type="checkbox" data-change="big" ${S.set.big?'checked':''}> Testo più grande</label>
+ <label class="check"><input type="checkbox" data-change="tts" ${S.set.tts?'checked':''}> Assistente vocale: leggi ad alta voce i punteggi</label>
+ <p class="small muted">FunFit è compatibile con gli screen reader di sistema (TalkBack, VoiceOver, NVDA).</p></div>
+ <h2>🧪 Demo</h2><div class="card"><button class="btn ghost" data-act="demo-data">Carica attività di esempio</button><button class="btn ghost" data-act="endweek">Simula fine settimana</button><button class="btn ghost" data-act="reset">Ricomincia da capo</button></div>`
+};
+
+/* ===================== RENDER ===================== */
+const MAIN=['home','food','move','ther','rank','info','arch','set'];
+function header(){
+  if(!S.onboarded||!MAIN.includes(S.scr))return'';
+  return `<header class="top"><button class="logo" data-act="go" data-v="home" aria-label="FunFit, torna alla home">💚 FunFit</button>
+  <button class="iconbtn" data-act="speak" aria-label="Leggi la pagina ad alta voce" title="Leggi la pagina">🔊</button>
+  <button class="iconbtn" data-act="menu" aria-haspopup="true" aria-expanded="${ui.menu}" aria-controls="mnu" aria-label="Menu">☰</button></header>
+  ${ui.menu?`<nav class="menu" id="mnu" aria-label="Menu principale">
+   <button data-act="go" data-v="home">🏠 Home</button><button data-act="go" data-v="set">⚙️ Impostazioni</button><button data-act="go" data-v="rank">🏆 Classifica</button>
+   <button data-act="go" data-v="info">ℹ️ Come funziona e privacy</button><button data-act="go" data-v="arch">📚 Archivio</button><hr>
+   <button data-act="endweek">⏭️ Simula fine settimana (demo)</button></nav>`:''}`;
+}
+let lastScr=null;
+function render(){
+  document.body.className=(S.set.pal!=='std'?'pal-'+S.set.pal:'')+(S.set.big?' big':'');
+  const y=window.scrollY;
+  $('#hdr').innerHTML=header();
+  $('#main').innerHTML=SCR[S.scr]();
+  let fab=$('.fab');
+  if(S.onboarded&&MAIN.includes(S.scr)){if(!fab){fab=document.createElement('button');fab.className='fab';fab.dataset.act='voice';fab.setAttribute('aria-label','Assistente vocale: registra un\'attività parlando');fab.textContent='🎙️';document.body.appendChild(fab)}}else if(fab)fab.remove();
+  if(lastScr!==S.scr){window.scrollTo(0,0);$('#main').focus({preventScroll:true});document.title=($('#main h1')?.textContent||'FunFit')+' – FunFit'}else window.scrollTo(0,y);
+  lastScr=S.scr;
+}
+function go(s){S.scr=s;ui.menu=false;save();render()}
+
+/* ===================== AZIONI ===================== */
+function addFood(raw,src){
+  const out=[];let before=weekPts();
+  raw.split(',').map(s=>s.trim()).filter(Boolean).forEach(name=>{
+    const f=FOODS.find(x=>norm(x.n)===norm(name))||FOODS.find(x=>norm(x.n).includes(norm(name))||norm(name).includes(norm(x.n)));
+    const nm=f?f.n:name.charAt(0).toUpperCase()+name.slice(1);
+    let pts=0,note='';
+    const ft=foodToday();
+    if(!f)note='Alimento non riconosciuto';
+    else if(!f.h.includes(band()))note=f.h.length?`Non tra quelli consigliati per la fascia ${BANDS[band()]}`:'Da limitare secondo l\'OMS';
+    else if(ft.some(x=>x.name===f.n&&x.pts>0))note='Già contato oggi';
+    else if(ft.filter(x=>x.pts>0).length>=5)note='Limite di 5 alimenti al giorno raggiunto';
+    else pts=50;
+    S.log.food.push({date:today(),name:nm,pts,src,note});out.push({nm,pts,note});
+  });
+  save();render();
+  const d=weekPts()-before;
+  if(d>0)pointsFeedback(d,out.length===1?`${out[0].nm} è un'ottima scelta!`:'');
+  else pointsFeedback(0,out.length===1?`${out[0].nm}: 0 punti. ${out[0].note}.`:'Nessun alimento a punti questa volta.');
+}
+function addMove(type,min){const b=weekPts();S.log.move.push({date:today(),type,min:+min});save();render();const d=weekPts()-b;
+  pointsFeedback(d,d>0?`${min} minuti di ${type.toLowerCase()}, grande!`:`${min} minuti registrati. Obiettivo settimanale già raggiunto!`)}
+function addDose(id){const t=S.goals.ther.find(x=>x.id===id);if(!t)return false;
+  const td=S.log.ther.filter(x=>x.tid===id&&x.date===today()).length;
+  if(therDone(t)>=therTasks(t)||(t.per==='day'&&td>=t.doses)){toast(`${t.name}: già completato`);return true}
+  const b=weekPts();S.log.ther.push({date:today(),tid:id});save();render();pointsFeedback(weekPts()-b,`${t.name} registrato.`);return true}
+
+function endWeek(){
+  const res=[];let win=false;
+  if(S.groups.length&&S.mode==='group'){
+    S.groups.forEach(g=>{g.members.find(m=>m.me).pts=weekPts();const ms=g.members.slice().sort((a,b)=>b.pts-a.pts);
+      if(ms[0].me){win=true;res.push(`🥇 Hai vinto nel gruppo <b>${esc(g.name)}</b> con ${ms[0].pts} punti!`)}
+      else res.push(`Nel gruppo <b>${esc(g.name)}</b> ha vinto <b>${esc(ms[0].nick)}</b> (${ms[0].pts} pt). Tu sei ${ms.findIndex(m=>m.me)+1}° con ${weekPts()} pt.`)});
+  }else{
+    if(movePts()>=200&&therPts()>=200){win=true;res.push('🎯 Hai completato il 100% degli obiettivi di Movimento e Terapie!')}
+    else res.push(`Movimento ${Math.round(movePts()/2)}% · Terapie ${Math.round(therPts()/2)}%. Serve il 100% in entrambe per il premio. Ci riproverai la prossima settimana!`);
+  }
+  const dlg=$('#dlg');
+  dlg.innerHTML=`<h2 id="dlgTitle" style="margin-top:0">Settimana ${S.weekNo} conclusa</h2>${res.map(r=>`<p>${r}</p>`).join('')}
+   ${win?`<p><b>Scegli l'area del tuo approfondimento:</b></p>${Object.keys(AREA).map(k=>`<button class="btn" data-act="prize" data-v="${k}">${AREA[k].ico} ${AREA[k].name}</button>`).join('')}`:`<button class="btn" data-act="closeweek">Inizia una nuova settimana</button>`}`;
+  dlg.showModal();if(win)confetti();say(win?'Complimenti, hai vinto! Scegli l\'area del tuo approfondimento.':'Settimana conclusa.');
+}
+function newWeek(){ // azzera la settimana: sposta i log indietro di 7 giorni così escono dal conteggio
+  ['food','move','ther'].forEach(k=>S.log[k].forEach(x=>x.date=addDays(x.date,-7)));
+  S.groups.forEach(g=>g.members.forEach(m=>{m.pts=m.bot?rnd(0,90):0}));S.weekNo++;S.feed=[];S.notified={};S.myNotified=null;save();$('#dlg').close();render();
+}
+function confetti(){const c=document.createElement('div');c.className='confetti';const cols=['#2e9d5b','#2f6fde','#8a4fd1','#f2b705','#E69F00'];
+  for(let i=0;i<60;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=pick(cols);e.style.animationDelay=Math.random()*.8+'s';c.appendChild(e)}
+  document.body.appendChild(c);setTimeout(()=>c.remove(),3800)}
+
+function loadDemoData(){
+  const ws=weekStart(),d=i=>{const x=addDays(ws,i);return x>today()?today():x};
+  S.log.move.push({date:d(0),type:'Camminata',min:40},{date:d(1),type:'Bicicletta',min:30},{date:d(2),type:'Yoga / Pilates',min:30});
+  [['Mela',0],['Lenticchie',0],['Salmone',1],['Insalata',1],['Pane integrale',2],['Yogurt bianco',2]].forEach(([n,i])=>S.log.food.push({date:d(i),name:n,pts:50,src:'meal'}));
+  S.goals.ther.forEach(t=>{const tot=therTasks(t);for(let i=0;i<Math.floor(tot*.7);i++)S.log.ther.push({date:d(i%3),tid:t.id})});
+  save();render();toast('Attività di esempio caricate');
+}
+
+/* ===================== ASSISTENTE VOCALE ===================== */
+function parseVoice(txt){
+  const s=norm(txt);
+  const nums={'un ora':60,"un'ora":60,'mezz ora':30,"mezz'ora":30,'mezzora':30,'quarto d ora':15,"quarto d'ora":15};
+  let min=null;const m=s.match(/(\d+)\s*(min|minuti|m\b)?/);if(m)min=+m[1];if(/(\d+)\s*or[ae]/.test(s))min=+s.match(/(\d+)\s*or[ae]/)[1]*60;
+  for(const k in nums)if(s.includes(norm(k)))min=min||nums[k];
+  const moveMap=[['cammin','Camminata'],['passeggi','Camminata'],['cors','Corsa'],['bici','Bicicletta'],['pedal','Bicicletta'],['nuot','Nuoto'],['palestra','Palestra'],['allen','Palestra'],['yoga','Yoga / Pilates'],['pilates','Yoga / Pilates'],['ball','Ballo'],['esercizi','Esercizi di riabilitazione']];
+  const mv=moveMap.find(([k])=>s.includes(k));
+  if(mv&&min){addMove(mv[1],min);return true}
+  const th=S.goals.ther.find(t=>s.includes(norm(t.name).split(' ')[0]));
+  if(th||/(pastiglia|compressa|farmaco|medicina|terapia|seduta|fisioterapia|pillola|vitamina)/.test(s)){
+    const t=th||S.goals.ther.find(t=>therDone(t)<therTasks(t));if(t){addDose(t.id);return true}}
+  if(/(mangiat|comprat|acquistat|pranz|cena|colazion|spesa)/.test(s)||FOODS.some(f=>s.includes(norm(f.n)))){
+    const found=FOODS.filter(f=>s.includes(norm(f.n)));
+    if(found.length){addFood(found.map(f=>f.n).join(','),/(comprat|acquistat|spesa)/.test(s)?'shop':'meal');return true}
+    const w=s.replace(/.*(mangiato|comprato|acquistato)\s*(un |una |uno |dei |delle |degli |del |della |il |la |lo |l )?/,'').trim();
+    if(w){addFood(w,'meal');return true}
+  }
+  return false;
+}
+function openVoice(){
+  const dlg=$('#dlg');const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  dlg.innerHTML=`<h2 id="dlgTitle" style="margin-top:0">🎙️ Assistente vocale</h2>
+  <p class="small muted">Prova a dire: «ho camminato 30 minuti», «ho mangiato una mela», «ho preso la vitamina».</p>
+  ${SR?'<button class="btn" data-act="listen" id="lbtn">🎙️ Parla ora</button>':'<p class="small warn">Il riconoscimento vocale non è disponibile in questo browser: scrivi la frase qui sotto.</p>'}
+  <form data-form="voice"><label for="vt">Oppure scrivi la frase</label><input id="vt" name="t" type="text" placeholder="ho camminato 30 minuti">
+  <p id="vout" class="small" role="status"></p><button class="btn ghost">Invia</button></form>
+  <button class="btn ghost" data-act="closedlg">Chiudi</button>`;
+  dlg.showModal();say('Dimmi cosa hai fatto');
+}
+function listen(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const r=new SR();r.lang='it-IT';r.interimResults=false;
+  const out=$('#vout'),b=$('#lbtn');b.textContent='👂 Ti ascolto…';b.disabled=true;
+  r.onresult=e=>{const t=e.results[0][0].transcript;$('#vt').value=t;handleVoice(t)};
+  r.onerror=e=>{out.textContent='Non ho sentito bene ('+e.error+'). Puoi scrivere la frase.';b.disabled=false;b.textContent='🎙️ Parla ora'};
+  r.onend=()=>{if(b.isConnected){b.disabled=false;b.textContent='🎙️ Parla ora'}};
+  try{r.start()}catch(e){out.textContent='Microfono non disponibile: scrivi la frase.'}
+}
+function handleVoice(t){const ok=parseVoice(t);
+  if(ok){$('#dlg').close()}else{$('#vout').textContent=`Non ho capito "${t}". Prova con: «ho camminato 30 minuti».`;say('Non ho capito, riprova.')}}
+
+/* ===================== EVENTI ===================== */
+const ACT={
+ go:e=>go(e.dataset.v),
+ menu:()=>{ui.menu=!ui.menu;render();if(ui.menu)$('#mnu button')?.focus()},
+ 'demo-profile':()=>{const y=new Date().getFullYear()-30;S.consent={tc:1,med:1,health:1};S.user={nick:'Demo',year:y,contact:'demo@funfit.app',ctype:'email',id:'FF-'+rnd(1000,9999)};
+   S.goals.move=150;S.goals.ther=[{id:uid(),name:'Vitamina D',cat:'Farmaco',kind:'Abituale',doses:1,per:'day',start:weekStart(),end:addDays(today(),60)},{id:uid(),name:'Fisioterapia ginocchio',cat:'Terapia fisica',kind:'Riabilitativa (prescritta)',doses:3,per:'week',start:weekStart(),end:addDays(today(),30)}];
+   S.mode='group';S.groups=[makeGroup('Camminatori Roma','joined',5),makeGroup('Gruppo casuale #'+rnd(100,999),'random',4)];
+   S.onboarded=true;loadDemoData();go('home')},
+ 'goals-next':()=>{const v=+$('#mt').value,min=MOVE_TARGET[band()];if(!v||v<min){$('#gerr').textContent=`L'obiettivo movimento deve essere almeno ${min} minuti (raccomandazione OMS).`;return}
+   S.goals.move=v;if(!S.goals.ther.length){$('#gerr').textContent='Aggiungi almeno una terapia (anche un integratore o una routine di stretching).';$('#tn').focus();return}go('mode')},
+ preset:e=>{const p=[{name:'Vitamina D',cat:'Farmaco',kind:'Abituale',doses:1,per:'day'},{name:'Fisioterapia',cat:'Terapia fisica',kind:'Riabilitativa (prescritta)',doses:3,per:'week'}][+e.dataset.v];
+   if(S.scr==='goals'){const v=+$('#mt').value;if(v)S.goals.move=v}
+   S.goals.ther.push({id:uid(),...p,start:today(),end:addDays(today(),30)});save();render();toast(p.name+' aggiunta')},
+ delther:e=>{if(S.onboarded&&S.goals.ther.length<=1){toast('Serve almeno un obiettivo di terapia');return}S.goals.ther=S.goals.ther.filter(t=>t.id!==e.dataset.id);save();render()},
+ mode:e=>{S.mode=e.dataset.v;if(S.mode==='group'&&!ui.groupTab)ui.groupTab='join';save();render()},
+ gtab:e=>{ui.groupTab=e.dataset.v;render()},
+ random:()=>{if(!canJoin())return;const g=makeGroup('Gruppo casuale #'+rnd(100,999),'random',rnd(4,7));S.groups.push(g);save();render();toast(`Sei entrato in ${g.name} 🎉`)},
+ leave:e=>{S.groups=S.groups.filter(g=>g.id!==e.dataset.id);save();render();toast('Hai lasciato il gruppo')},
+ 'mode-next':()=>{if(S.mode==='group'&&!S.groups.length&&!S.pending.length){toast('Unisciti o crea almeno un gruppo, oppure scegli Individuale');return}go('welcome');confetti()},
+ finish:()=>{S.onboarded=true;go('home')},
+ fsrc:e=>{ui.foodSrc=e.dataset.v;render()},
+ quickfood:e=>addFood(e.dataset.v,ui.foodSrc),
+ setmin:e=>{$('#mmin').value=e.dataset.v},
+ dose:e=>addDose(e.dataset.id),
+ savemove:()=>{const v=+$('#smt').value,min=MOVE_TARGET[band()];if(v<min){toast(`Minimo ${min} minuti (OMS)`);return}S.goals.move=v;save();render();toast('Obiettivo aggiornato')},
+ endweek:()=>{ui.menu=false;render();endWeek()},
+ prize:e=>{const k=e.dataset.v,have=S.archive.filter(a=>a[0]===k).map(a=>a[1]);const free=CARDS[k].map((_,i)=>i).filter(i=>!have.includes(i));
+   const dlg=$('#dlg');if(!free.length){dlg.innerHTML=`<h2 id="dlgTitle">Hai già tutti gli approfondimenti di quest'area!</h2><button class="btn" data-act="closeweek">Continua</button>`;return}
+   const i=free[0];S.archive.push([k,i]);save();
+   dlg.innerHTML=`<p class="small muted">${AREA[k].ico} Nuovo approfondimento sbloccato</p><h2 id="dlgTitle" style="margin-top:0">${esc(CARDS[k][i][0])}</h2><p>${esc(CARDS[k][i][1])}</p><p class="small muted">Lo trovi sempre nell'Archivio.</p><button class="btn" data-act="closeweek">Inizia una nuova settimana</button>`;say(CARDS[k][i][0]+'. '+CARDS[k][i][1])},
+ closeweek:()=>newWeek(),
+ closedlg:()=>$('#dlg').close(),
+ voice:()=>openVoice(),
+ listen:()=>listen(),
+ speak:()=>sayForce($('#main').innerText.replace(/[^\p{L}\p{N}\s.,:;!?'%/-]/gu,' ').slice(0,1200)),
+ read:e=>sayForce(e.dataset.v),
+ 'demo-data':()=>loadDemoData(),
+ reset:e=>{if(!e.dataset.sure){e.dataset.sure=1;e.textContent='⚠️ Tocca di nuovo per cancellare tutto';return}
+   try{localStorage.removeItem(KEY)}catch(x){}S=fresh();lastScr=null;$('.fab')?.remove();render()},
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(el&&!el.disabled){e.preventDefault();ACT[el.dataset.act]?.(el);return}
+  if(ui.menu&&!e.target.closest('nav.menu')){ui.menu=false;render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.menu){ui.menu=false;render();$('[data-act=menu]')?.focus()}});
+document.addEventListener('change',e=>{const k=e.target.dataset.change;if(!k)return;
+  if(k==='pal')S.set.pal=e.target.value;if(k==='big')S.set.big=e.target.checked;if(k==='tts'){S.set.tts=e.target.checked;if(S.set.tts)say('Assistente vocale attivato')}save();render()});
+const FORM={
+ terms:f=>{S.consent={tc:1,med:1,health:1};go('reg')},
+ reg:f=>{const d=Object.fromEntries(new FormData(f)),age=new Date().getFullYear()-(+d.year),err=$('#regerr');
+   if(age<14){err.textContent='FunFit è riservata a chi ha almeno 14 anni.';err.className='small warn';return}
+   if(d.ctype==='email'&&!/^\S+@\S+\.\S+$/.test(d.contact)){err.textContent='Inserisci un indirizzo e-mail valido.';err.className='small warn';return}
+   if(d.ctype==='tel'&&!/^\+?[\d\s]{8,15}$/.test(d.contact)){err.textContent='Inserisci un numero di telefono valido.';err.className='small warn';return}
+   S.user={nick:d.nick.trim(),year:+d.year,contact:d.contact,ctype:d.ctype,id:'FF-'+rnd(1000,9999)};S.goals.move=MOVE_TARGET[band()];go('goals')},
+ ther:f=>{const d=Object.fromEntries(new FormData(f));if(d.end<d.start){toast('La data di fine deve essere dopo l\'inizio');return}
+   if(S.scr==='goals'){const v=+$('#mt').value;if(v)S.goals.move=v}
+   S.goals.ther.push({id:uid(),name:d.name.trim(),cat:d.cat,kind:d.kind,doses:+d.doses,per:d.per,start:d.start,end:d.end});save();render();toast(d.name+' aggiunta')},
+ join:f=>{if(!canJoin())return;const n=f.name.value.trim(),g=PUBLIC_GROUPS.find(x=>norm(x)===norm(n));
+   if(!g){toast(`Nessun gruppo chiamato "${n}"`);return}if(S.groups.some(x=>x.name===g)||S.pending.includes(g)){toast('Sei già in questo gruppo');return}
+   S.pending.push(g);save();render();toast(`Richiesta inviata a ${g}`);
+   setTimeout(()=>{S.pending=S.pending.filter(p=>p!==g);S.groups.push(makeGroup(g,'joined',rnd(4,7)));save();render();toast(`✅ Il creatore di ${g} ha accettato la tua richiesta!`)},3500)},
+ create:f=>{if(!canJoin())return;const n=f.name.value.trim();if(allGroupNames().includes(norm(n))){toast('Esiste già un gruppo con questo nome');return}
+   const ids=f.ids.value.split(',').map(s=>s.trim()).filter(Boolean);const g=makeGroup(n,'created',Math.max(ids.length,2));S.groups.push(g);save();render();
+   const dlg=$('#dlg');dlg.innerHTML=`<h2 id="dlgTitle" style="margin-top:0">Gruppo "${esc(n)}" creato!</h2>${ids.length?`<p>Inviti inviati a: ${ids.map(esc).join(', ')}</p>`:''}<p>Fai inquadrare questo QR code ai tuoi amici per farli entrare:</p>${qrSvg(n)}<button class="btn" data-act="closedlg">Fatto</button>`;dlg.showModal()},
+ food:f=>{addFood(f.f.value,ui.foodSrc)},
+ move:f=>{const d=Object.fromEntries(new FormData(f));addMove(d.type,d.min)},
+ voice:f=>{const t=f.t.value.trim();if(t)handleVoice(t)},
+};
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();FORM[f.dataset.form]?.(f)});
+
+if(S.user&&S.groups)S.groups.forEach(g=>{const me=g.members.find(m=>m.me);if(me)me.nick=S.user.nick});
+render();
+</script>
+</body>
+</html>
